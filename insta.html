@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instagram Clone</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      background: #fafafa;
+      color: #262626;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding-top: 60px; /* espaço para navbar fixa */
+    }
+
+    /* Navbar */
+    nav.navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #dbdbdb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 100;
+    }
+
+    nav.navbar .logo {
+      font-family: 'Billabong', cursive;
+      font-size: 28px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    nav.navbar .icons {
+      display: flex;
+      gap: 20px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    nav.navbar .icons svg {
+      fill: #262626;
+      width: 24px; height: 24px;
+      transition: fill 0.3s;
+    }
+
+    nav.navbar .icons svg:hover {
+      fill: #000;
+    }
+
+    /* Container geral */
+    .container {
+      display: flex;
+      max-width: 975px;
+      width: 100%;
+      gap: 30px;
+      padding: 20px 0;
+    }
+
+    /* Feed */
+    .feed {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Post */
+    .post {
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      border-radius: 3px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      gap: 14px;
+    }
+
+    .post-header img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #dbdbdb;
+    }
+
+    .post-header .username {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+    }
+
+    .post-actions {
+      padding: 8px 16px;
+      font-size: 24px;
+      display: flex;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .post-actions .like {
+      cursor: pointer;
+      color: #262626;
+      transition: color 0.3s;
+    }
+
+    .post-actions .like.liked {
+      color: #ed4956;
+    }
+
+    .post-likes {
+      padding: 0 16px 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      flex: 1;
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .profile img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid #dbdbdb;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info .username {
+      font-weight: 600;
+      font-size: 16px;
+      color: #262626;
+    }
+
+    .profile-info .name {
+      font-size: 14px;
+      color: #8e8e8e;
+    }
+
+    .suggestions {
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      border-radius: 3px;
+      padding: 16px;
+    }
+
+    .suggestions-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #8e8e8e;
+      font-weight: 600;
+    }
+
+    .suggestion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .suggestion:last-child {
+      margin-bottom: 0;
+    }
+
+    .suggestion-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .suggestion-left img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #dbdbdb;
+      object-fit: cover;
+    }
+
+    .suggestion-left .username {
+      font-weight: 600;
+      color: #262626;
+    }
+
+    .follow-btn {
+      color: #3897f0;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .follow-btn:hover {
+      color: #1266d1;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 50px;
+      }
+      .container {
+        flex-direction: column;
+        max-width: 100%;
+        padding: 0 10px;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="logo" aria-label="Instagram">Instagram</div>
+    <div class="icons" role="navigation" aria-label="Ícones de navegação">
+      <!-- Ícones SVG simples para casa, direct, adicionar, explorar e perfil -->
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#262626" stroke-width="2" fill="none"/><path d="M16 12l-4-4v8z" fill="#262626"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 5a7 7 0 0 0-7 7v2a7 7 0 0 0 14 0v-2a7 7 0 0 0-7-7z"/></svg>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M12 14c-5 0-8 2.5-8 5v1h16v-1c0-2.5-3-5-8-5z"/></svg>
+    </div>
+  </nav>
+
+  <div class="container" role="main">
+    <!-- Feed -->
+    <section class="feed" aria-label="Feed de posts">
+      <article class="post" tabindex="0">
+        <header class="post-header">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto do perfil de maria" />
+          <div class="username">maria</div>
+        </header>
+        <img class="post-image" src="https://picsum.photos/id/237/600/600" alt="Foto de cachorro fofo" />
+        <div class="post-actions">
+          <span class="like" role="button" tabindex="0" aria-label="Curtir post">&#10084;</span>
+          <span aria-label="Comentar post" role="button" tabindex="0">&#128172;</span>
+          <span aria-label="Compartilhar post" role="button" tabindex="0">&#10150;</span>
+        </div>
+        <div class="post-likes" aria-live="polite"><span class="likes-count">124</span> curtidas</div>
+      </article>
+
+      <article class="post" tabindex="0">
+        <header class="post-header">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto do perfil de joao" />
+          <div class="username">joao</div>
+        </header>
+        <img class="post-image" src="https://picsum.photos/id/1005/600/600" alt="Paisagem com montanhas" />
+        <div class="post-actions">
+          <span class="like" role="button" tabindex="0" aria-label="Curtir post">&#10084;</span>
+          <span aria-label="Comentar post" role="button" tabindex="0">&#128172;</span>
+          <span aria-label="Compartilhar post" role="button" tabindex="0">&#10150;</span>
+        </div>
+        <div class="post-likes" aria-live="polite"><span class="likes-count">89</span> curtidas</div>
+      </article>
+
+      <article class="post" tabindex="0">
+        <header class="post-header">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto do perfil de ana" />
+          <div class="username">ana</div>
+        </header>
+        <img class="post-image" src="https://picsum.photos/id/1011/600/600" alt="Praia ao pôr do sol" />
+        <div class="post-actions">
+          <span class="like" role="button" tabindex="0" aria-label="Curtir post">&#10084;</span>
+          <span aria-label="Comentar post" role="button" tabindex="0">&#128172;</span>
+          <span aria-label="Compartilhar post" role="button" tabindex="0">&#10150;</span>
+        </div>
+        <div class="post-likes" aria-live="polite"><span class="likes-count">56</span> curtidas</div>
+      </article>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Barra lateral">
+      <div class="profile">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Foto do perfil do usuário atual" />
+        <div class="profile-info">
+          <div class="username">usuario_atual</div>
+          <div class="name">Usuário Atual</div>
+        </div>
+      </div>
+
+      <div class="suggestions" aria-label="Sugestões para seguir">
+        <div class="suggestions-header">
+          Sugestões para você
+          <button class="follow-all" style="background:none;border:none;color:#3897f0;cursor:pointer;font-weight:600;">Ver tudo</button>
+        </div>
+        <div class="suggestion">
+          <div class="suggestion-left">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Foto do perfil de pessoa1" />
+            <div class="username">pessoa1</div>
+          </div>
+          <button class="follow-btn">Seguir</button>
+        </div>
+        <div class="suggestion">
+          <div class="suggestion-left">
+            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Foto do perfil de pessoa2" />
+            <div class="username">pessoa2</div>
+          </div>
+          <button class="follow-btn">Seguir</button>
+        </div>
+        <div class="suggestion">
+          <div class="suggestion-left">
+            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Foto do perfil de pessoa3" />
+            <div class="username">pessoa3</div>
+          </div>
+          <button class="follow-btn">Seguir</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Função para curtir post (toggle)
+    document.querySelectorAll('.post .like').forEach(likeBtn => {
+      likeBtn.addEventListener('click', () => {
+        const liked = likeBtn.classList.toggle('liked');
+        const likesCountEl = likeBtn.closest('.post').querySelector('.likes-count');
+        let likes = parseInt(likesCountEl.textContent);
+        likes = liked ? likes + 1 : likes - 1;
+        likesCountEl.textContent = likes;
+      });
+
+      // Permitir teclado (Enter / Espaço) ativar o like
+      likeBtn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          likeBtn.click();
+        }
+      });
+    });
+
+    // Função para seguir (toggle texto)
+    document.querySelectorAll('.follow-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.textContent === "Seguir") {
+          btn.textContent = "Seguindo";
+          btn.style.color = "#8e8e8e";
+        } else {
+          btn.textContent = "Seguir";
+          btn.style.color = "#3897f0";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

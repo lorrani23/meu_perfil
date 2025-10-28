@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio - Lorrani Gomes dos Santos</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header {
+      background: #6c63ff;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .foto-perfil {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      margin-top: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+
+    .btn-mudar-foto {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: white;
+      color: #6c63ff;
+      border: 2px solid #6c63ff;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    .btn-mudar-foto:hover {
+      background-color: #6c63ff;
+      color: white;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .sobre-mim, .cursando {
+      background: white;
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sobre-mim h2, .cursando h2 {
+      color: #6c63ff;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #777;
+    }
+
+    #inputFoto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lorrani Gomes dos Santos</h1>
+
+    <!-- Foto de perfil padrão -->
+    <img class="foto-perfil" id="fotoPerfil" src="templates/imagens/eu.jpeg" alt="Foto de Lorrani Gomes dos Santos" />
+
+    <!-- Botão para trocar a foto -->
+    <br />
+    <label for="inputFoto" class="btn-mudar-foto">Mudar Foto de Perfil</label>
+    <input type="file" id="inputFoto" accept="image/*" />
+  </header>
+
+  <main>
+    <section class="sobre-mim">
+      <h2>SOBRE MIM</h2>
+      <p>
+        Moro em Santana de Parnaíba, sou uma pessoa dedicada e me preocupo com o meu futuro.
+        Sou Palmeirense e amo animais.
+      </p>
+    </section>
+
+    <section class="cursando">
+      <h2>CURSANDO</h2>
+      <ul>
+        <li>Ensino médio</li>
+        <li>Programação em Python</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Lorrani Gomes dos Santos</p>
+  </footer>
+
+  <script>
+    // Alerta ao carregar a página
+    window.addEventListener('load', () => {
+      alert('Bem-vindo(a) ao portfólio de Lorrani Gomes dos Santos!');
+    });
+
+    // Trocar a foto de perfil dinamicamente
+    const inputFoto = document.getElementById('inputFoto');
+    const fotoPerfil = document.getElementById('fotoPerfil');
+
+    inputFoto.addEventListener('change', () => {
+      const arquivo = inputFoto.files[0];
+      if (arquivo) {
+        const leitor = new FileReader();
+        leitor.onload = e => {
+          fotoPerfil.src = e.target.result;
+        };
+        leitor.readAsDataURL(arquivo);
+      }
+    });
+  </script>
+
+</body>
+</html>
